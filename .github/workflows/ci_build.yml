@@ -71,7 +71,7 @@ jobs:
           echo "GIT_TOKEN=${{ secrets.GIT_TOKEN }}" >> $GITHUB_ENV
           
       - name: Build with Gradle (Debug)
-        if: github.event_name == 'pull_request'
+        if: true
         shell: bash
         run: |
           ./gradlew assembleDebug
@@ -79,13 +79,9 @@ jobs:
 
       - name: Find APKs
         run: |
-          if [ ${{ env.IS_DEBUG }} = true ]; then
-            APK_FILE=$(find app/build/outputs/apk/debug -name '*.apk')
-          else
-            APK_FILE=$(find app/build/outputs/apk/canary -name '*.apk')
-          fi
-          echo "APK_FILE=$APK_FILE" >> $GITHUB_ENV
-          echo "APK_FILE_NAME=$(basename $APK_FILE .apk)" >> $GITHUB_ENV
+           APK_FILE=$(find app/build/outputs/apk/debug -name '*.apk')
+           echo "APK_FILE=$APK_FILE" >> $GITHUB_ENV
+           echo "APK_FILE_NAME=$(basename $APK_FILE .apk)" >> $GITHUB_ENV
 
       - name: Show APKs SHA256
         if: success()
