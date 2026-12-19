@@ -60,16 +60,28 @@ jobs:
 
       - name: Create Sign File
         run: |
-          keytool -genkeypair -v -keystore key.jks -alias hyperceiler -keyalg RSA -keysize 2048 -validity 10000 -storepass 123456 -keypass 123456 -dname "CN=HyperCeiler, OU=Dev, O=Org, L=City, S=State, C=ID"
-          echo "gpr.user=${{ github.actor }}" > signing.properties
-          echo "gpr.key=${{ secrets.GITHUB_TOKEN }}" >> signing.properties
-          echo "storeFile=../key.jks" >> signing.properties
-          echo "storePassword=123456" >> signing.properties
-          echo "keyAlias=hyperceiler" >> signing.properties
-          echo "keyPassword=123456" >> signing.properties
-          echo ${{ secrets.SIGNING_KEY }} | base64 --decode > key.jks
-          echo "GIT_ACTOR=${{ secrets.GIT_ACTOR }}" >> $GITHUB_ENV
-          echo "GIT_TOKEN=${{ secrets.GIT_TOKEN }}" >> $GITHUB_ENV
+           keytool -genkeypair -v -storetype JKS -keystore key.jks -alias hyperceiler -keyalg RSA -keysize 2048 -validity 10000 -storepass 123456 -keypass 123456 -dname "CN=HyperCeiler, OU=Dev, O=Org, L=City, S=State, C=ID"
+           cat << 'EOF' > signing.properties
+           gpr.user=${{ github.actor }}
+           gpr.key=${{ secrets.GITHUB_TOKEN }}
+           storeFile=../key.jks
+           storePassword=123456
+           keyAlias=hyperceiler
+           keyPassword=123456
+           EOF
+    
+     # - name: Create Sign File
+      #  run: |
+         # keytool -genkeypair -v -keystore key.jks -alias hyperceiler -keyalg RSA -keysize 2048 -validity 10000 -storepass 123456 -keypass 123456 -dname "CN=HyperCeiler, OU=Dev, O=Org, L=City, S=State, C=ID"
+         # echo "gpr.user=${{ github.actor }}" > signing.properties
+         # echo "gpr.key=${{ secrets.GITHUB_TOKEN }}" >> signing.properties
+         # echo "storeFile=../key.jks" >> signing.properties
+         # echo "storePassword=123456" >> signing.properties
+         # echo "keyAlias=hyperceiler" >> signing.properties
+         # echo "keyPassword=123456" >> signing.properties
+         # echo ${{ secrets.SIGNING_KEY }} | base64 --decode > key.jks
+         # echo "GIT_ACTOR=${{ secrets.GIT_ACTOR }}" >> $GITHUB_ENV
+         # echo "GIT_TOKEN=${{ secrets.GIT_TOKEN }}" >> $GITHUB_ENV
           
       - name: Build with Gradle (Debug)
         if: true
