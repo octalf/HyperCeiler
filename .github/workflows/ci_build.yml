@@ -59,9 +59,9 @@ jobs:
           cache-overwrite-existing: true
 
       - name: Create Sign File
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/os2'
         run: |
-          touch signing.properties
+          echo "gpr.user=${{ github.actor }}" >> signing.properties
+          echo "gpr.key=${{ secrets.GITHUB_TOKEN }}" >> signing.properties
           echo storePassword=${{ secrets.KEY_STORE_PASSWORD }} >> signing.properties
           echo keyAlias=${{ secrets.ALIAS }} >> signing.properties
           echo keyPassword='${{ secrets.KEY_STORE_PASSWORD }}' >> signing.properties
